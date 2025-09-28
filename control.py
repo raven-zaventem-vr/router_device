@@ -9,7 +9,7 @@ def control_relay(index, state):
     state: True (ON), False (OFF)
     """
     RELAY_PINS = [18, 23, 24, 25, 12, 16, 20, 21]
-    if 0 <= index < len(relays):
+    if 0 <= index < len(RELAY_PINS):
         LED(RELAY_PINS[index], active_high=False, initial_value=False)
         if state == "OPEN":
             relays[index].on()   # Active HIGH (default)
