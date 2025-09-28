@@ -1,7 +1,7 @@
 import socket
 import json
 import requests
-from control import main as display_img 
+from control import control_relay 
 import time
 
 class GeniricDevice():
@@ -16,7 +16,7 @@ class GeniricDevice():
             "num_nodes": num_nodes,
             "status": "inactive",
             'config':{
-                "command":{
+                "status":{
                     'type' : 'select',
                     'options': ['OPEN', 'CLOSE']
                 }
@@ -28,7 +28,9 @@ class GeniricDevice():
         
         
         backend_url = f"http://{self.HOST}:{self.BACKEND_PORT}"
-        conf = config["????"]  # wich relay to control and what value
+        index = config["index"]
+        status = config["status"]
+        control_relay(index, status)
 
         self.device_info["status"] = "completed"
             
