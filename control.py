@@ -1,12 +1,6 @@
 from gpiozero import LED
 from time import sleep
 
-# Define relay pins (BCM numbering, not BOARD!)
-# Update these according to your wiring
-RELAY_PINS = [18, 23, 24, 25, 12, 16, 20, 21]
-
-# Create relay objects
-relays = [LED(pin,active_high=False, initial_value=False) for pin in RELAY_PINS]
 
 def control_relay(index, state):
     """
@@ -14,7 +8,9 @@ def control_relay(index, state):
     index: 0-7
     state: True (ON), False (OFF)
     """
+    RELAY_PINS = [18, 23, 24, 25, 12, 16, 20, 21]
     if 0 <= index < len(relays):
+        LED(RELAY_PINS[index], active_high=False, initial_value=False)
         if state == "OPEN":
             relays[index].on()   # Active HIGH (default)
             print(f"Relay {index+1} ON")
