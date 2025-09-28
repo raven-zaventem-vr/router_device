@@ -5,7 +5,7 @@ from control import control_relay
 import time
 
 class GeniricDevice():
-    HOST = "192.168.144.102"  # The server's hostname or IP address
+    HOST = "192.168.144.100"  # The server's hostname or IP address
     PORT = 65432
     BACKEND_PORT = 5000
 
