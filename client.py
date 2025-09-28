@@ -26,14 +26,10 @@ class GeniricDevice():
     # ---- Device State Control ----
     def start(self, config):
         
-        
-        backend_url = f"http://{self.HOST}:{self.BACKEND_PORT}"
         index = config["index"]
         status = config["status"]
         control_relay(index, status)
-
         self.device_info["status"] = "completed"
-            
 
     def stop(self):
         self.device_info["status"] = "inactive"
