@@ -9,15 +9,16 @@ class GeniricDevice():
     PORT = 65432
     BACKEND_PORT = 5000
 
-    def __init__(self, device_name, num_hints):
+    def __init__(self, device_name, num_hints, num_nodes):
         self.device_info = {
             "device_name": device_name,
             "num_hints": num_hints,
+            "num_nodes": num_nodes,
             "status": "inactive",
             'config':{
-                "image1":{
-                    'type' : 'file',
-                    'accept' : 'image/*',
+                "command":{
+                    'type' : 'select',
+                    'options': ['OPEN', 'CLOSE']
                 }
             }
         }
@@ -108,8 +109,9 @@ class GeniricDevice():
                 remaining -= len(chunk)
 
 if __name__ == "__main__":
-    DEVIC_NAME = "Monitor_"
-    N_HINTS = 2
-    device = GeniricDevice(DEVIC_NAME, N_HINTS)
+    DEVIC_NAME = "Relay"
+    N_HINTS = 0
+    N_NODES = 8
+    device = GeniricDevice(DEVIC_NAME, N_HINTS, N_NODES)
     device.connect()
     
