@@ -15,12 +15,14 @@ def control_relay(index, state):
     state: True (ON), False (OFF)
     """
     if 0 <= index < len(relays):
-        if state:
+        if state == "OPEN":
             relays[index].on()   # Active HIGH (default)
             print(f"Relay {index+1} ON")
-        else:
+        elif state == "CLOSE":
             relays[index].off()
             print(f"Relay {index+1} OFF")
+        else:
+            print("Invalid relay state")    
     else:
         print("Invalid relay index")
 
