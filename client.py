@@ -1,11 +1,11 @@
 import socket
 import json
 import requests
-from control import control_relay 
+from control import main 
 import time
 
 class GeniricDevice():
-    HOST = "192.168.144.100"  # The server's hostname or IP address
+    HOST = "192.168.16.240"
     PORT = 65432
     BACKEND_PORT = 5000
 
@@ -16,20 +16,23 @@ class GeniricDevice():
             "num_nodes": num_nodes,
             "status": "inactive",
             'config':{
-                "status":{
-                    'type' : 'select',
-                    'options': ['OPEN', 'CLOSE']
+                "items":{
+                    'type' : 'text'
+                }
+                ,"time":{
+                    'type' : 'number',
+                    'default': 120
                 }
             }
         }
 
     # ---- Device State Control ----
     def start(self, config):
-        
-        index = config["index"]
-        status = config["status"]
-        control_relay(index, status)
-        self.device_info["status"] = "completed"
+        time = config.get("time", None)
+        items = config["items"].split(",")
+        items = [int(i) for i in items]
+        self.device_info["status"] = "active"
+        return main(items, time)
 
     def stop(self):
         self.device_info["status"] = "inactive"
@@ -67,9 +70,12 @@ class GeniricDevice():
                         break
                     data = json.loads(data)
                     print(f"New Command: {data['command']}, : {data['node_id']}")
-                    self.execute_command(data["command"], data["config"])
-                    time.sleep(5)
-                    s.sendall(json.dumps({"node_id":data['node_id'], "status": "success"}).encode("utf-8")) 
+                    result =self.execute_command(data["command"], data["config"])
+                    if result:
+                        status = "success"
+                    else:
+                        status = "failed"
+                    s.sendall(json.dumps({"node_id":data['node_id'], "status": status}).encode("utf-8")) 
                 except Exception as e:
                     print(f"[CLIENT ERROR] {e}")
                     s.sendall(json.dumps({"status": "error"}).encode("utf-8")) 
@@ -77,11 +83,11 @@ class GeniricDevice():
 
     def execute_command(self, cmd, config):
         if cmd == "start":
-            self.start(config)
+            return self.start(config)
         elif cmd == "reset":
-            self.reset()
+            return self.reset()
         elif cmd == "finish":
-            self.finish()
+            return self.finish()
         elif cmd.startswith("hint"):
             try:
                 getattr(self, cmd)()
@@ -107,9 +113,8 @@ class GeniricDevice():
                 remaining -= len(chunk)
 
 if __name__ == "__main__":
-    DEVIC_NAME = "Relay"
+    DEVIC_NAME = "SHELF"
     N_HINTS = 0
-    N_NODES = 8
+    N_NODES = 1
     device = GeniricDevice(DEVIC_NAME, N_HINTS, N_NODES)
     device.connect()
-    

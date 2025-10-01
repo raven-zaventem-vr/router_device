@@ -2,7 +2,7 @@
 set -e
 
 # === CONFIG ===
-SERVICE_NAME="Client_Device_Relays.service"
+SERVICE_NAME="Client_Device_Shelf.service"
 PYTHON_BIN=/usr/bin/python
 SCRIPT_DIR="$(pwd)"
 PROG_DIR="$(realpath $SCRIPT_DIR/../)"
@@ -12,10 +12,10 @@ REQUIREMENTS_FILE="$PROG_DIR/requirments.txt"
 USER_NAME=$(whoami)
 GROUP_NAME=$(id -gn)
 CONFIG_FILE="./scripts/config.env"     # path to your config
-LOG_FILE=/var/log/relays_device_client.log
-ERR_LOG_FILE=/var/log/relays_device_client_err.log
+LOG_FILE=/var/log/shelf_device_client.log
+ERR_LOG_FILE=/var/log/shelf_device_client_err.log
 SERVICE_FILE=/etc/systemd/system/$SERVICE_NAME.service
-DISPLAY_TYPE="relays"
+DISPLAY_TYPE="shelf"
 
 
 
