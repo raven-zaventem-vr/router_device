@@ -8,7 +8,7 @@ SCRIPT_DIR="$(pwd)"
 PROG_DIR="$(realpath $SCRIPT_DIR/../)"
 PROG_FILE_NAME="client.py"
 PROG_FILE="$PROG_DIR/$PROG_FILE_NAME"
-REQUIREMENTS_FILE="$PROG_DIR/requirments.txt"
+REQUIREMENTS_FILE="$PROG_DIR/requirements.txt"
 USER_NAME=$(whoami)
 GROUP_NAME=$(id -gn)
 CONFIG_FILE="./scripts/config.env"     # path to your config
@@ -138,8 +138,8 @@ echo " → Helper scripts removed"
 # === STEP 3: Remove Python packages installed ===
 echo "[*] Removing installed Python packages..."
 pip3 uninstall -y it8951 || true
-if [[ -f "\$PROG_DIR/requirment.txt" ]]; then
-    pip3 uninstall -y -r "\$PROG_DIR/requirment.txt" || true
+if [[ -f "\$PROG_DIR/requirement.txt" ]]; then
+    pip3 uninstall -y -r "\$PROG_DIR/requirement.txt" || true
 fi
 
 # === STEP 4: Clean logs ===
