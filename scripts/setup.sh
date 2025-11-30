@@ -2,7 +2,7 @@
 set -e
 
 # === CONFIG ===
-SERVICE_NAME="Client_Device_Shelf.service"
+SERVICE_NAME="Client_Device_Router.service"
 PYTHON_BIN=/usr/bin/python
 SCRIPT_DIR="$(pwd)"
 PROG_DIR="$(realpath $SCRIPT_DIR/../)"
@@ -12,10 +12,9 @@ REQUIREMENTS_FILE="$PROG_DIR/requirments.txt"
 USER_NAME=$(whoami)
 GROUP_NAME=$(id -gn)
 CONFIG_FILE="./scripts/config.env"     # path to your config
-LOG_FILE=/var/log/shelf_device_client.log
-ERR_LOG_FILE=/var/log/shelf_device_client_err.log
+LOG_FILE=/var/log/Client_Device_Router.log
+ERR_LOG_FILE=/var/log/Client_Device_Router_err.log
 SERVICE_FILE=/etc/systemd/system/$SERVICE_NAME.service
-DISPLAY_TYPE="shelf"
 
 
 
@@ -42,22 +41,6 @@ else
 fi
 
 # === STEP 3: Configure client.py ===
-echo "[*] Updating $PROG_FILE_NAME using $CONFIG_FILE"
-
-if [[ -n "$HOST" ]]; then
-    sed -i "s/^\( *HOST *= *\).*/\1\"$HOST\"/" "$PROG_FILE"
-    echo " → HOST set to $HOST"
-fi
-
-if [[ -n "$DEVICE_NAME" ]]; then
-    sed -i "s/^\( *DEVIC_NAME *= *\).*/\1\"$DEVICE_NAME\"/" "$PROG_FILE"
-    echo " → DEVICE_NAME set to $DEVICE_NAME"
-fi
-
-if [[ -n "$N_HINT" ]]; then
-    sed -i "s/^\( *N_HINT *= *\).*/\1\"$N_HINT\"/" "$PROG_FILE"
-    echo " → N_HINT set to $N_HINT"
-fi
 
 chmod +x "$PROG_FILE"
 
@@ -80,6 +63,7 @@ StandardError=append:$ERR_LOG_FILE
 Restart=always
 RestartSec=5
 Environment="PYTHONUNBUFFERED=1"
+EnvironmentFile=$PROG_DIR/scripts/config.env
 
 [Install]
 WantedBy=multi-user.target
@@ -125,7 +109,7 @@ set -e
 SERVICE_NAME="$SERVICE_NAME"
 SERVICE_PATH="/etc/systemd/system/\$SERVICE_NAME"
 SCRIPT_DIR="$(pwd)"
-PROG_DIR="$(realpath \$SCRIPT_DIR/../)"
+PROG_DIR="$(realpath $SCRIPT_DIR/../)"
 PROG_FILE_NAME="$PROG_FILE_NAME"
 PROG_FILE="\$PROG_DIR/\$PROG_FILE_NAME"
 ENABLE_SCRIPT="\$SCRIPT_DIR/enable_autostart.sh"

@@ -1,17 +1,16 @@
 from gpiozero import Button
 from time import sleep
-SHELF_PINS = [17, 27, 22, 5, 6, 13, 19, 26,
-               18, 23, 24, 25, 12, 16, 20]
-ingredients = [Button(pin) for pin in SHELF_PINS]
+ROUTER_PINS = [21]
+ports = [Button(pin) for pin in ROUTER_PINS]
 
-def read(ingredients=ingredients):
+def read(ports=ports):
     """
     Reads the state of all relays.
     Returns a list of boolean values representing the state of each relay.
     """
-    return [i+1 for i in range(15) if ingredients[i].is_pressed]
+    return [i+1 for i in range(len(ports)) if ports[i].is_pressed]
 
-def main(items, time=None):
+def main(time=None, items=[1]):
     """
     Controls a specific relay.
     index: 0-7
@@ -19,6 +18,7 @@ def main(items, time=None):
     """
     if time is None:
         time = True
+    else: time = int(time)
     result = False
     while time:
         selected_items = read()
@@ -34,5 +34,5 @@ def main(items, time=None):
 
 if __name__ == "__main__":
     while True:
-        print(read(ingredients=ingredients))
+        print(read(ports=ports))
         sleep(1)

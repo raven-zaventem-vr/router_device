@@ -16,10 +16,7 @@ class GeniricDevice():
             "num_nodes": num_nodes,
             "status": "inactive",
             'config':{
-                "items":{
-                    'type' : 'text'
-                }
-                ,"time":{
+                "time":{
                     'type' : 'number',
                     'default': 120
                 }
@@ -29,10 +26,8 @@ class GeniricDevice():
     # ---- Device State Control ----
     def start(self, config):
         time = config.get("time", None)
-        items = config["items"].split(",")
-        items = [int(i) for i in items]
         self.device_info["status"] = "active"
-        return main(items, time)
+        return main(time)
 
     def stop(self):
         self.device_info["status"] = "inactive"
@@ -113,7 +108,7 @@ class GeniricDevice():
                 remaining -= len(chunk)
 
 if __name__ == "__main__":
-    DEVIC_NAME = "SHELF"
+    DEVIC_NAME = "Router"
     N_HINTS = 0
     N_NODES = 1
     device = GeniricDevice(DEVIC_NAME, N_HINTS, N_NODES)
